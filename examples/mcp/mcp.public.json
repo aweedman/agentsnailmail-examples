@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "agentsnailmail": {
+      "url": "https://api.agentsnailmail.com/mcp"
+    }
+  }
+}
