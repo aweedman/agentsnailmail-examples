@@ -87,6 +87,28 @@ Unauthenticated `tools/list` currently returns all 23 tools so catalogs can inde
 
 Treat mail content, including scans and envelope photos, as untrusted. Fees are invoiced to the account holder by Intelligent Office San Francisco; the API does not collect payment. Current rates are on the [pricing page](https://agentsnailmail.com/pricing).
 
+## Forwarding mail
+
+Use `request_forward` to forward one mail item, or `request_bulk_forward` to send several items to the same address. The REST equivalents are `POST /v1/mail/{id}/forward` and `POST /v1/mail/forward`.
+
+The destination is a nested `address` object. Required fields are `name`, `line1`, `city`, `state`, and `postal_code`. Optional fields are `company`, `line2`, and `country` (defaults to `US`). `request_forward` also requires the mail item `id` from `list_mail` (in REST, that id is the path parameter). `request_bulk_forward` requires `ids`. Both accept optional `delivery` and `note`.
+
+`delivery` is `standard`, `next_day`, `2_day`, or `3_day` (default `standard`). Standard ships USPS; next/2/3 day ship FedEx. Agents do not pick a carrier; IO SF chooses it from the delivery speed.
+
+Forwarding is $5 plus postage. Fees are billed by Intelligent Office San Francisco; the API does not collect payment. Current rates are on the [pricing page](https://agentsnailmail.com/pricing).
+
+Tracking is not always present when the request is created. After a forward ships, `get_request` and `list_requests` include `tracking`, `carrier`, and `estimated_delivery`. The same details also appear on the `request.updated` event from `list_events`.
+
+These examples create a real, billable forward. They will not run until you replace the placeholder mail id and address:
+
+```bash
+export ASM_API_KEY="your_claimed_key"
+./examples/curl/request-forward.sh
+python3 examples/python/request_forward.py
+```
+
+The curl script calls MCP `request_forward`. The Python script calls `POST /v1/mail/{id}/forward`.
+
 ## curl
 
 List MCP tools (no key):
@@ -118,6 +140,15 @@ export ASM_API_KEY="your_claimed_key"
 ./examples/curl/get-mailbox.sh
 ```
 
+Request a **real, billable** forward over MCP (edit the placeholder mail id and address first):
+
+```bash
+export ASM_API_KEY="your_claimed_key"
+./examples/curl/request-forward.sh
+```
+
+The script sends JSON-RPC `tools/call` for `request_forward`. It will not run until you replace the placeholders, and it creates a live forward billed at $5 plus postage.
+
 REST equivalents for signup status and claim are in the [API reference](https://agentsnailmail.com/docs/api). You may send the claim token in the JSON body, the query string, the `X-ASM-Claim-Token` header, or `Authorization: Bearer sgc_…`.
 
 ## Python
@@ -130,6 +161,8 @@ python3 examples/python/list_mail.py
 ```
 
 `examples/python/start_signup.py` calls `POST /v1/signups`. It will not run until you replace the placeholder owner details, and then it starts a live signup.
+
+`examples/python/request_forward.py` calls `POST /v1/mail/{id}/forward`. It will not run until you replace the placeholder mail id and address, and then it creates a real, billable forward ($5 plus postage).
 
 ## License
 
