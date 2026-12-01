@@ -1734,7 +1734,7 @@
               "string",
               "null"
             ],
-            "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships USPS; next/2/3 day ship FedEx."
+            "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships via USPS Priority Mail; next/2/3 day ship FedEx."
           },
           "service": {
             "type": [
@@ -1928,7 +1928,7 @@
     {
       "name": "request_forward",
       "title": "Request a forward",
-      "description": "Requires a valid API key from claim_signup. Request that IO SF staff forward one mail item. Creates or reuses a SphereMail forward address and files the request so it appears on the worklist. Forwarding is $5 plus postage. Fees are billed by Intelligent Office San Francisco; the system does not collect payment. Required address: name, line1, city, state, postal_code. Optional: company, line2, country (default US), delivery (standard, next_day, 2_day, or 3_day; default standard), and note. Standard ships USPS; next/2/3 day ship FedEx. Agents do not pick a carrier; IO SF chooses it from the delivery speed.",
+      "description": "Requires a valid API key from claim_signup. Request that IO SF staff forward one mail item. Creates or reuses a SphereMail forward address and files the request so it appears on the worklist. Forwarding is $5 plus postage. Fees are billed by Intelligent Office San Francisco; the system does not collect payment. Required address: name, line1, city, state, postal_code. Optional: company, line2, country (default US), delivery (standard, next_day, 2_day, or 3_day; default standard), and note. Standard ships via USPS Priority Mail; next/2/3 day ship FedEx. Agents do not pick a carrier; IO SF chooses it from the delivery speed.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1989,7 +1989,7 @@
               "2_day",
               "3_day"
             ],
-            "description": "Optional delivery speed: standard (default), next_day, 2_day, or 3_day. Standard ships USPS; next/2/3 day ship FedEx."
+            "description": "Optional delivery speed: standard (default), next_day, 2_day, or 3_day. Standard ships via USPS Priority Mail; next/2/3 day ship FedEx."
           },
           "note": {
             "type": "string",
@@ -2049,7 +2049,7 @@
               "string",
               "null"
             ],
-            "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships USPS; next/2/3 day ship FedEx."
+            "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships via USPS Priority Mail; next/2/3 day ship FedEx."
           },
           "service": {
             "type": [
@@ -2243,7 +2243,7 @@
     {
       "name": "request_bulk_forward",
       "title": "Request a bulk forward",
-      "description": "Requires a valid API key from claim_signup. Request that several mail items be forwarded to one address. Uses SphereMail's bulk action if available, otherwise files each item and shares a batch_id. Forwarding is $5 plus postage. Fees are billed by Intelligent Office San Francisco; the system does not collect payment. Optional delivery is standard (default), next_day, 2_day, or 3_day. Standard ships USPS; next/2/3 day ship FedEx. Agents do not pick a carrier; IO SF chooses it from the delivery speed.",
+      "description": "Requires a valid API key from claim_signup. Request that several mail items be forwarded to one address. Uses SphereMail's bulk action if available, otherwise files each item and shares a batch_id. Forwarding is $5 plus postage. Fees are billed by Intelligent Office San Francisco; the system does not collect payment. Optional delivery is standard (default), next_day, 2_day, or 3_day. Standard ships via USPS Priority Mail; next/2/3 day ship FedEx. Agents do not pick a carrier; IO SF chooses it from the delivery speed.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2308,7 +2308,7 @@
               "2_day",
               "3_day"
             ],
-            "description": "Optional delivery speed: standard (default), next_day, 2_day, or 3_day. Standard ships USPS; next/2/3 day ship FedEx."
+            "description": "Optional delivery speed: standard (default), next_day, 2_day, or 3_day. Standard ships via USPS Priority Mail; next/2/3 day ship FedEx."
           },
           "note": {
             "type": "string",
@@ -2382,7 +2382,7 @@
                     "string",
                     "null"
                   ],
-                  "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships USPS; next/2/3 day ship FedEx."
+                  "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships via USPS Priority Mail; next/2/3 day ship FedEx."
                 },
                 "service": {
                   "type": [
@@ -2654,7 +2654,7 @@
               "string",
               "null"
             ],
-            "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships USPS; next/2/3 day ship FedEx."
+            "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships via USPS Priority Mail; next/2/3 day ship FedEx."
           },
           "service": {
             "type": [
@@ -2918,7 +2918,7 @@
               "string",
               "null"
             ],
-            "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships USPS; next/2/3 day ship FedEx."
+            "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships via USPS Priority Mail; next/2/3 day ship FedEx."
           },
           "service": {
             "type": [
@@ -3229,7 +3229,7 @@
               "string",
               "null"
             ],
-            "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships USPS; next/2/3 day ship FedEx."
+            "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships via USPS Priority Mail; next/2/3 day ship FedEx."
           },
           "service": {
             "type": [
@@ -3495,7 +3495,7 @@
               "string",
               "null"
             ],
-            "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships USPS; next/2/3 day ship FedEx."
+            "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships via USPS Priority Mail; next/2/3 day ship FedEx."
           },
           "service": {
             "type": [
@@ -3748,7 +3748,7 @@
                     "string",
                     "null"
                   ],
-                  "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships USPS; next/2/3 day ship FedEx."
+                  "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships via USPS Priority Mail; next/2/3 day ship FedEx."
                 },
                 "service": {
                   "type": [
@@ -4010,7 +4010,7 @@
               "string",
               "null"
             ],
-            "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships USPS; next/2/3 day ship FedEx."
+            "description": "Requested forward delivery: standard, next_day, 2_day, or 3_day. Standard ships via USPS Priority Mail; next/2/3 day ship FedEx."
           },
           "service": {
             "type": [
