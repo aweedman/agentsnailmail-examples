@@ -1,0 +1,41 @@
+{
+  "name": "@agentsnailmail/mcp",
+  "version": "0.1.0",
+  "description": "Local stdio MCP bridge for AgentSnailMail (a real San Francisco mailing address for AI agents)",
+  "mcpName": "com.agentsnailmail/mailbox",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "agentsnailmail-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "agentsnailmail",
+    "physical-mail",
+    "mailbox"
+  ],
+  "homepage": "https://agentsnailmail.com/docs/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aweedman/agentsnailmail-examples.git",
+    "directory": "packages/mcp"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
