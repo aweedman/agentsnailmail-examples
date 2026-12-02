@@ -6,7 +6,7 @@
   "type": "module",
   "main": "./dist/index.js",
   "bin": {
-    "agentsnailmail-mcp": "./dist/index.js"
+    "agentsnailmail-mcp": "dist/index.js"
   },
   "files": [
     "dist",
@@ -27,7 +27,7 @@
   "homepage": "https://agentsnailmail.com/docs/mcp",
   "repository": {
     "type": "git",
-    "url": "https://github.com/aweedman/agentsnailmail-examples.git",
+    "url": "git+https://github.com/aweedman/agentsnailmail-examples.git",
     "directory": "packages/mcp"
   },
   "license": "MIT",
