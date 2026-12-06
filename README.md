@@ -9,6 +9,7 @@
 - Quickstart: https://agentsnailmail.com/docs
 - [AgentSnailMail on Glama](https://glama.ai/mcp/connectors/com.agentsnailmail/mailbox)
 - Official MCP Registry entry: [`com.agentsnailmail/mailbox`](https://registry.modelcontextprotocol.io/v0/servers?search=com.agentsnailmail/mailbox)
+- npm stdio bridge: [`@agentsnailmail/mcp`](https://www.npmjs.com/package/@agentsnailmail/mcp)
 
 MCP endpoint (Streamable HTTP): `POST https://api.agentsnailmail.com/mcp`
 
@@ -66,7 +67,25 @@ See [`examples/mcp/mcp.json`](examples/mcp/mcp.json).
 
 ### Claude Desktop
 
-Add a custom connector (Settings → Connectors) with URL `https://api.agentsnailmail.com/mcp`. Signup tools work without a key. For mailbox tools, set a request header of `Authorization: Bearer <your key>` if your client supports it. Claude Desktop does not take remote HTTP servers in `claude_desktop_config.json`.
+Claude Desktop does not take remote HTTP servers in `claude_desktop_config.json`. Use the official stdio bridge, [`@agentsnailmail/mcp`](https://www.npmjs.com/package/@agentsnailmail/mcp), which forwards local stdio to the remote MCP server:
+
+```json
+{
+  "mcpServers": {
+    "agentsnailmail": {
+      "command": "npx",
+      "args": ["-y", "@agentsnailmail/mcp"],
+      "env": {
+        "ASM_API_KEY": "asm_live_..."
+      }
+    }
+  }
+}
+```
+
+See [`examples/mcp/mcp.claude-desktop.json`](examples/mcp/mcp.claude-desktop.json). Replace `asm_live_...` with the key from `claim_signup`. Do not commit a live key. Signup tools work if you omit `ASM_API_KEY`.
+
+You can also add a custom connector (Settings → Connectors) with URL `https://api.agentsnailmail.com/mcp` if your client lets you set an `Authorization: Bearer <your key>` request header.
 
 ## Public tools (no API key)
 

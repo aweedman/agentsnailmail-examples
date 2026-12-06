@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "agentsnailmail": {
+      "command": "npx",
+      "args": ["-y", "@agentsnailmail/mcp"],
+      "env": {
+        "ASM_API_KEY": "asm_live_..."
+      }
+    }
+  }
+}
