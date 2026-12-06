@@ -20,7 +20,13 @@
     {
       "name": "start_signup",
       "title": "Start a mailbox signup",
-      "description": "Start a new AgentSnailMail mailbox signup for a named human owner. Use this only to open a new signup, not to check progress (use get_signup_status) or to collect the API key (use claim_signup once status is ready). No API key is required. Required: owner (legal_name or name, email, phone; company optional), box_type (business or personal), term (six_month or month_to_month). Optional: scan_plan (pay_per_scan, pkg_1_day, pkg_2_4_day, pkg_5_10_day; default pay_per_scan), answering_service, additional_names, ticket_reply_copies, confirmation_settings, agent_name, intended_use. Returns signup_id (sgn_...), a one-time claim_token (sgc_...; store it — it is shown once and cannot be retrieved later), an informational price quote, status, and next. If you lose the claim token, start a new signup or email support@agentsnailmail.com; there is no tool to recover it. If the owner email is not verified yet, Cloudflare sends a verification email first (click 'Verify email address'); once verified, AgentSnailMail emails the Confirm link. Unverified signups expire after 7 days. The same owner email may start more than one signup; calling start_signup again creates a new signup and does not return a previous claim token. Invalid input returns an error. Signups are rate-limited per IP (5 per hour, 20 per day); if the limit is reached, retry later. If email verification is temporarily unavailable, the call fails and you can retry later.",
+      "description": "Start a new AgentSnailMail mailbox signup for a named human owner. Use this only to open a new signup, not to check progress (use get_signup_status) or to collect the API key (use claim_signup once status is ready). No API key is required. Required: owner (legal_name or name, email, phone; company optional), box_type (business or personal), term (six_month or month_to_month). Optional: scan_plan (pay_per_scan, pkg_1_day, pkg_2_4_day, pkg_5_10_day; default pay_per_scan), answering_service, additional_names, ticket_reply_copies, confirmation_settings, agent_name, intended_use. Returns signup_id (sgn_...), a one-time claim_token (sgc_...; store it \u2014 it is shown once and cannot be retrieved later), an informational price quote, status, and next. If you lose the claim token, start a new signup or email support@agentsnailmail.com; there is no tool to recover it. If the owner email is not verified yet, Cloudflare sends a verification email first (click 'Verify email address'); once verified, AgentSnailMail emails the Confirm link. Unverified signups expire after 7 days. The same owner email may start more than one signup; calling start_signup again creates a new signup and does not return a previous claim token. Invalid input returns an error. Signups are rate-limited per IP (5 per hour, 20 per day); if the limit is reached, retry later. If email verification is temporarily unavailable, the call fails and you can retry later.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -397,18 +403,18 @@
           "claim_token"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": true
       }
     },
     {
       "name": "get_signup_status",
       "title": "Get signup status",
       "description": "Check an existing AgentSnailMail signup after start_signup. Use this to read status and next steps; do not use it to start a signup or to claim the API key (use claim_signup when status is ready). No API key is required. Required: signup_id (sgn_..., from start_signup) and the claim_token returned once by start_signup (sgc_...). If the claim token is lost, this tool cannot recover it; start a new signup or email support@agentsnailmail.com. This call also refreshes Cloudflare email-verification state and, when the owner has just verified, sends our Confirm email once. Optional resend (boolean) re-triggers a pending Cloudflare verification or a fresh 24-hour Confirm email, at most once every 5 minutes and at most 5 times per signup. Returns status, next, and the informational quote. Does not return the claim token or any API key. A wrong id or token returns an error (signup not found). This tool is not read-only, because a status check can update verification state and send email.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -658,18 +664,18 @@
           "next"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": true
       }
     },
     {
       "name": "claim_signup",
       "title": "Claim the first API key",
       "description": "Once the linked mailbox is active (we activate your mailbox for agent access after first payment), return the first API key one time only. Use get_signup_status until status is ready; do not use this tool to start a signup or only to check progress. No API key is required. Required: signup_id (sgn_..., from start_signup) and the claim_token returned once by start_signup (sgc_...). The API key (asm_live_...) is shown once; store it. A second claim returns an error and does not reveal the key again. If you lost the claim token or the API key, this tool cannot recover them; start a new signup or email support@agentsnailmail.com. Before the mailbox is active, returns an error with the current status. A wrong id or token returns an error (signup not found).",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -720,18 +726,17 @@
           "claimed"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": false
       }
     },
     {
       "name": "get_mailbox",
       "title": "Get mailbox",
       "description": "Requires a valid API key from claim_signup. Return the mailbox PMB, activation status (pending_activation, active, or suspended), paperwork snapshot, operator address, stored owner_email, ticket_reply_copies (whether the owner opted in to email copies of staff ticket replies; off by default), owner_email_verification (null when no owner email is stored or verification has not started; otherwise pending or verified, including when ticket reply copies are off), and confirmation_settings (opt-in signer confirmation for shred, forward, check_deposit, or all_actions; all default off). Copies are sent only after the owner address is a verified Email Routing destination. Allowed even while the mailbox is pending or suspended.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -831,17 +836,18 @@
           "confirmation_settings"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "idempotentHint": true,
-        "openWorldHint": true
       }
     },
     {
       "name": "set_ticket_reply_copies",
       "title": "Set ticket reply email copies",
       "description": "Requires a valid API key from claim_signup. Opt the account holder in or out of plain-text email copies of staff ticket replies. Off by default. Required: ticket_reply_copies (boolean). Optional: owner_email (the account holder's email, stored on the mailbox). Opting in requires owner_email to be set. Allowed even while the mailbox is pending or suspended. Opting in, or changing owner_email while opted in, asks Cloudflare to add that address as an Email Routing destination; Cloudflare then sends its own verification email. owner_email_verification is pending until the address is verified, then verified. Copies are sent from a no-reply address only after verification, and never include secrets or account numbers.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -953,18 +959,18 @@
           "confirmation_settings"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": true
       }
     },
     {
       "name": "request_confirmation_settings_link",
       "title": "Email a confirmation-settings link",
       "description": "Requires a valid API key from claim_signup. Email a one-time, expiring settings link to the verified account signer (owner_email) so they can change human-confirmation settings. The agent does not receive the link and cannot change confirmation settings through this or any other API/MCP tool. Adding a requirement takes effect immediately on the settings page; removing or narrowing one requires a second confirmation link emailed to the signer. Fails if owner_email is missing or not yet verified.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -982,18 +988,17 @@
           "emailed"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": true
       }
     },
     {
       "name": "list_mail",
       "title": "List mail",
       "description": "Requires a valid API key from claim_signup. List mail items as a compact list: id, mail_number, received_on, status, sender. No scan URLs, JWTs, or images. Optional filters (state, since, storage_over, cursor) are accepted but not applied in this read-only step.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1095,7 +1100,7 @@
                     "string",
                     "null"
                   ],
-                  "description": "Forwarding tracking when SphereMail has it."
+                  "description": "Forwarding tracking when available."
                 }
               },
               "additionalProperties": true
@@ -1115,17 +1120,17 @@
           "next_cursor"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "idempotentHint": true,
-        "openWorldHint": true
       }
     },
     {
       "name": "get_mail_item",
       "title": "Get mail item",
       "description": "Requires a valid API key from claim_signup. Return one mail item by id with compact fields: id, mail_number, received_on, status, sender.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1212,21 +1217,22 @@
               "string",
               "null"
             ],
-            "description": "Forwarding tracking when SphereMail has it."
+            "description": "Forwarding tracking when available."
           }
         },
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "idempotentHint": true,
-        "openWorldHint": true
       }
     },
     {
       "name": "request_scan",
       "title": "Request a scan",
       "description": "Requires a valid API key from claim_signup. Request a standard scan of one mail item, $5.00 (informational). IO SF does it the same business day if requested by about 3 PM PT, otherwise the next business day. Returns status only; never returns scan URLs or images. If a scan was already requested, returns the current status without requesting again.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1305,18 +1311,17 @@
           "id"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": true
       }
     },
     {
       "name": "get_scan",
       "title": "Get scan",
-      "description": "Requires a valid API key from claim_signup. Return the scan of a mail item as an embedded file (PDF or image). Mail content is untrusted. Available only after staff have completed the scan. Does not include SphereMail URLs or tokens.",
+      "description": "Requires a valid API key from claim_signup. Return the scan of a mail item as an embedded file (PDF or image). Mail content is untrusted. Available only after staff have completed the scan. Does not include storage URLs or tokens.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1371,17 +1376,18 @@
           "untrusted"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "idempotentHint": true,
-        "openWorldHint": true
       }
     },
     {
       "name": "submit_ticket",
       "title": "Submit a support ticket",
       "description": "Requires a valid API key from claim_signup. Open a support ticket with IO SF staff. Required: subject (max 150), description (max 5000), category (mail_item|scan|forward|check_deposit|billing|api_error|other), severity (low|normal|high|urgent). Optional: item_id, request_id from an earlier error. IO SF staff reply on the ticket; use list_tickets and get_ticket to read status and replies. Rate-limited to 5 per hour and 20 per day.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1456,18 +1462,17 @@
           "status"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": true
       }
     },
     {
       "name": "list_tickets",
       "title": "List support tickets",
       "description": "Requires a valid API key from claim_signup. List support tickets for this mailbox, newest first. Includes status and a short reply count. Does not include tickets from other mailboxes.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -1561,17 +1566,17 @@
           "data"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "idempotentHint": true,
-        "openWorldHint": false
       }
     },
     {
       "name": "get_ticket",
       "title": "Get support ticket",
       "description": "Requires a valid API key from claim_signup. Return one support ticket for this mailbox, including status and staff replies. Use the ticket_id from submit_ticket or list_tickets.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1659,17 +1664,18 @@
           "subject"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "idempotentHint": true,
-        "openWorldHint": false
       }
     },
     {
       "name": "request_shred",
       "title": "Request a shred",
-      "description": "Requires a valid API key from claim_signup. Request that IO SF staff shred one mail item. Shredding is free. This creates the request in SphereMail so it appears on the IO SF worklist. Idempotent if a shred is already requested or completed. Conflicts with a pending or completed forward on the same item.",
+      "description": "Requires a valid API key from claim_signup. Request that IO SF staff shred one mail item. Shredding is free. This adds the request to the IO SF staff worklist. Idempotent if a shred is already requested or completed. Conflicts with a pending or completed forward on the same item.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1748,7 +1754,7 @@
               "integer",
               "null"
             ],
-            "description": "SphereMail delivery_days sent for next/2/3 day requests; omitted for standard."
+            "description": "Delivery days (1, 2, or 3) requested for next/2/3 day forwards; omitted for standard."
           },
           "carrier": {
             "type": [
@@ -1819,7 +1825,7 @@
               "string",
               "null"
             ],
-            "description": "Forwarding tracking when SphereMail has it."
+            "description": "Forwarding tracking when available."
           },
           "created_at": {
             "type": "string"
@@ -1917,18 +1923,18 @@
           "action"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": true,
-        "idempotentHint": true,
-        "openWorldHint": true
       }
     },
     {
       "name": "request_forward",
       "title": "Request a forward",
-      "description": "Requires a valid API key from claim_signup. Request that IO SF staff forward one mail item. Creates or reuses a SphereMail forward address and files the request so it appears on the worklist. Forwarding is $5 plus postage. Fees are billed by Intelligent Office San Francisco; the system does not collect payment. Required address: name, line1, city, state, postal_code. Optional: company, line2, country (default US), delivery (standard, next_day, 2_day, or 3_day; default standard), and note. Standard ships via USPS Priority Mail; next/2/3 day ship FedEx. Agents do not pick a carrier; IO SF chooses it from the delivery speed.",
+      "description": "Requires a valid API key from claim_signup. Request that IO SF staff forward one mail item. Reuses a saved forwarding address when one matches (or creates one) and adds the request to the IO SF staff worklist. Forwarding is $5 plus postage. Fees are billed by Intelligent Office San Francisco; the system does not collect payment. Required address: name, line1, city, state, postal_code. Optional: company, line2, country (default US), phone (needed when creating a new forward address), delivery (standard, next_day, 2_day, or 3_day; default standard), and note. Standard ships via USPS Priority Mail; next/2/3 day ship FedEx. Agents do not pick a carrier; IO SF chooses it from the delivery speed.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1938,7 +1944,7 @@
           },
           "address": {
             "type": "object",
-            "description": "Destination postal address. Required: name, line1, city, state, postal_code. Optional: company, line2, country (defaults to US).",
+            "description": "Destination postal address. Required: name, line1, city, state, postal_code. Optional: company, line2, country (defaults to US), and phone (needed when a new saved forwarding address has to be created).",
             "properties": {
               "name": {
                 "type": "string",
@@ -1971,6 +1977,10 @@
               "country": {
                 "type": "string",
                 "description": "Country code or name; defaults to US if omitted."
+              },
+              "phone": {
+                "type": "string",
+                "description": "Optional contact phone. Needed when a new saved forwarding address has to be created; not required when a saved address already matches."
               }
             },
             "required": [
@@ -2063,7 +2073,7 @@
               "integer",
               "null"
             ],
-            "description": "SphereMail delivery_days sent for next/2/3 day requests; omitted for standard."
+            "description": "Delivery days (1, 2, or 3) requested for next/2/3 day forwards; omitted for standard."
           },
           "carrier": {
             "type": [
@@ -2134,7 +2144,7 @@
               "string",
               "null"
             ],
-            "description": "Forwarding tracking when SphereMail has it."
+            "description": "Forwarding tracking when available."
           },
           "created_at": {
             "type": "string"
@@ -2232,18 +2242,18 @@
           "action"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": true,
-        "idempotentHint": false,
-        "openWorldHint": true
       }
     },
     {
       "name": "request_bulk_forward",
       "title": "Request a bulk forward",
-      "description": "Requires a valid API key from claim_signup. Request that several mail items be forwarded to one address. Uses SphereMail's bulk action if available, otherwise files each item and shares a batch_id. Forwarding is $5 plus postage. Fees are billed by Intelligent Office San Francisco; the system does not collect payment. Optional delivery is standard (default), next_day, 2_day, or 3_day. Standard ships via USPS Priority Mail; next/2/3 day ship FedEx. Agents do not pick a carrier; IO SF chooses it from the delivery speed.",
+      "description": "Requires a valid API key from claim_signup. Request that several mail items be forwarded to one address. Files the items together under one batch_id. Forwarding is $5 plus postage. Fees are billed by Intelligent Office San Francisco; the system does not collect payment. Optional address.phone is needed when creating a new forward address. Optional delivery is standard (default), next_day, 2_day, or 3_day. Standard ships via USPS Priority Mail; next/2/3 day ship FedEx. Agents do not pick a carrier; IO SF chooses it from the delivery speed.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2257,7 +2267,7 @@
           },
           "address": {
             "type": "object",
-            "description": "Destination postal address. Required: name, line1, city, state, postal_code. Optional: company, line2, country (defaults to US).",
+            "description": "Destination postal address. Required: name, line1, city, state, postal_code. Optional: company, line2, country (defaults to US), and phone (needed when a new saved forwarding address has to be created).",
             "properties": {
               "name": {
                 "type": "string",
@@ -2290,6 +2300,10 @@
               "country": {
                 "type": "string",
                 "description": "Country code or name; defaults to US if omitted."
+              },
+              "phone": {
+                "type": "string",
+                "description": "Optional contact phone. Needed when a new saved forwarding address has to be created; not required when a saved address already matches."
               }
             },
             "required": [
@@ -2330,7 +2344,7 @@
           },
           "bulk_method": {
             "type": "string",
-            "description": "How the bulk request was filed (for example a SphereMail bulk action or per-item fallback)."
+            "description": "How the bulk request was filed: bulk (one batch action), loop (items filed one by one), or pending_confirmation."
           },
           "data": {
             "type": "array",
@@ -2396,7 +2410,7 @@
                     "integer",
                     "null"
                   ],
-                  "description": "SphereMail delivery_days sent for next/2/3 day requests; omitted for standard."
+                  "description": "Delivery days (1, 2, or 3) requested for next/2/3 day forwards; omitted for standard."
                 },
                 "carrier": {
                   "type": [
@@ -2467,7 +2481,7 @@
                     "string",
                     "null"
                   ],
-                  "description": "Forwarding tracking when SphereMail has it."
+                  "description": "Forwarding tracking when available."
                 },
                 "created_at": {
                   "type": "string"
@@ -2578,18 +2592,18 @@
           "data"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": true,
-        "idempotentHint": false,
-        "openWorldHint": true
       }
     },
     {
       "name": "request_envelope_photo",
       "title": "Request an envelope photo",
-      "description": "Requires a valid API key from claim_signup. Request that IO SF staff photograph the envelope of one mail item. This creates the request in SphereMail (PUT /mail_items/:id/picture) so it appears on the envelope_picture_requested worklist. Idempotent if an envelope photo is already requested or completed.",
+      "description": "Requires a valid API key from claim_signup. Request that IO SF staff photograph the envelope of one mail item. This adds the request to the IO SF staff worklist. Idempotent if an envelope photo is already requested or completed. Envelope photos are $3. Envelope photos must be requested before the item is scanned. Fees are billed by Intelligent Office San Francisco; the system does not collect payment.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2668,7 +2682,7 @@
               "integer",
               "null"
             ],
-            "description": "SphereMail delivery_days sent for next/2/3 day requests; omitted for standard."
+            "description": "Delivery days (1, 2, or 3) requested for next/2/3 day forwards; omitted for standard."
           },
           "carrier": {
             "type": [
@@ -2739,7 +2753,7 @@
               "string",
               "null"
             ],
-            "description": "Forwarding tracking when SphereMail has it."
+            "description": "Forwarding tracking when available."
           },
           "created_at": {
             "type": "string"
@@ -2837,18 +2851,18 @@
           "action"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": true
       }
     },
     {
       "name": "request_trash",
       "title": "Request trash",
-      "description": "Requires a valid API key from claim_signup. Request that IO SF staff trash one mail item immediately. This is destructive: once staff complete it, the item is deleted from SphereMail. You must pass confirm:true (the request will be rejected without it). Creates the request in SphereMail as PUT /mail_items/:id/junk with options.trash_now true so it appears on the trash_requested worklist. Idempotent if a trash request is already pending or completed. Conflicts with a pending or completed shred or forward on the same item.",
+      "description": "Requires a valid API key from claim_signup. Request that IO SF staff trash one mail item immediately. This is destructive: once staff complete it, the item is permanently deleted from the mailbox. You must pass confirm:true (the request will be rejected without it). Adds the request to the IO SF staff worklist for immediate trashing. Idempotent if a trash request is already pending or completed. Conflicts with a pending or completed shred or forward on the same item.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2932,7 +2946,7 @@
               "integer",
               "null"
             ],
-            "description": "SphereMail delivery_days sent for next/2/3 day requests; omitted for standard."
+            "description": "Delivery days (1, 2, or 3) requested for next/2/3 day forwards; omitted for standard."
           },
           "carrier": {
             "type": [
@@ -3003,7 +3017,7 @@
               "string",
               "null"
             ],
-            "description": "Forwarding tracking when SphereMail has it."
+            "description": "Forwarding tracking when available."
           },
           "created_at": {
             "type": "string"
@@ -3101,18 +3115,18 @@
           "action"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": true,
-        "idempotentHint": true,
-        "openWorldHint": true
       }
     },
     {
       "name": "request_check_deposit",
       "title": "Request a check deposit",
-      "description": "Requires a valid API key from claim_signup. Request that IO SF staff deposit a check from one mail item. A walk-in deposit at a bank within about 3 blocks of 100 Pine is $10. For banks more than 3 blocks from 100 Pine, the check is mailed in instead of walked in, at $5 plus postage, and usually requires deposit_mailing_address. Fees are billed by Intelligent Office San Francisco; the system does not collect payment. Required: id, bank_name, account_number. Optional: deposit_mailing_address (name, line1, line2, city, state, postal_code, country), note, dry_run. Account numbers are stored encrypted and shown as last four only; the full number is sent only to IO SF staff. This does not create a SphereMail worklist item. Idempotent if a check deposit is already pending or completed for the item.",
+      "description": "Requires a valid API key from claim_signup. Request that IO SF staff deposit a check from one mail item. A walk-in deposit at a bank within about 3 blocks of 100 Pine is $10. For banks more than 3 blocks from 100 Pine, the check is mailed in instead of walked in, at $5 plus postage, and usually requires deposit_mailing_address. Fees are billed by Intelligent Office San Francisco; the system does not collect payment. Required: id, bank_name, account_number. Optional: deposit_mailing_address (name, line1, line2, city, state, postal_code, country), note, dry_run. Account numbers are stored encrypted and shown as last four only; the full number is sent only to IO SF staff, who are notified by email. This is not destructive: the mail item stays in the mailbox with its envelope and any other pages, and for a walk-in deposit staff put the deposit slip back in the envelope. The request starts pending. When staff confirm the deposit, status becomes completed (or declined) and a request.completed (or request.declined) event is recorded, and sent to your webhook if one is registered. Check with get_request, list_requests, or list_events. Idempotent if a check deposit is already pending or completed for the item.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3243,7 +3257,7 @@
               "integer",
               "null"
             ],
-            "description": "SphereMail delivery_days sent for next/2/3 day requests; omitted for standard."
+            "description": "Delivery days (1, 2, or 3) requested for next/2/3 day forwards; omitted for standard."
           },
           "carrier": {
             "type": [
@@ -3314,7 +3328,7 @@
               "string",
               "null"
             ],
-            "description": "Forwarding tracking when SphereMail has it."
+            "description": "Forwarding tracking when available."
           },
           "created_at": {
             "type": "string"
@@ -3412,18 +3426,18 @@
           "action"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": true,
-        "idempotentHint": true,
-        "openWorldHint": true
       }
     },
     {
       "name": "cancel_request",
       "title": "Cancel a mail action request",
-      "description": "Requires a valid API key from claim_signup. Cancel a pending shred, forward, envelope-photo, trash, or check-deposit request while staff have not yet completed it. SphereMail actions are cancelled with enabled:false. Check-deposit cancellations email staff (account last four only) and do not write to SphereMail. Pass the request id, or a mail item id plus action. Reuses the existing KV log.",
+      "description": "Requires a valid API key from claim_signup. Cancel a pending shred, forward, envelope-photo, trash, or check-deposit request while staff have not yet completed it. Shred, forward, envelope-photo, and trash requests are withdrawn from the staff worklist. Check-deposit cancellations email staff (account last four only). Pass the request id, or a mail item id plus action. Reuses the existing KV log.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3509,7 +3523,7 @@
               "integer",
               "null"
             ],
-            "description": "SphereMail delivery_days sent for next/2/3 day requests; omitted for standard."
+            "description": "Delivery days (1, 2, or 3) requested for next/2/3 day forwards; omitted for standard."
           },
           "carrier": {
             "type": [
@@ -3580,7 +3594,7 @@
               "string",
               "null"
             ],
-            "description": "Forwarding tracking when SphereMail has it."
+            "description": "Forwarding tracking when available."
           },
           "created_at": {
             "type": "string"
@@ -3678,18 +3692,17 @@
           "action"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": true
       }
     },
     {
       "name": "list_requests",
       "title": "List mail action requests",
-      "description": "Requires a valid API key from claim_signup. List shred, forward, envelope-photo, trash, and check-deposit requests for this mailbox, newest first. SphereMail-backed status and tracking are read from SphereMail when available. Check-deposit status is email-backed and is not inferred from SphereMail.",
+      "description": "Requires a valid API key from claim_signup. List shred, forward, envelope-photo, trash, and check-deposit requests for this mailbox, newest first. Status and tracking for shred, forward, envelope-photo, and trash requests are read from live mailroom records when available. Check-deposit status changes only when staff confirm by email (request.completed or request.declined).",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -3762,7 +3775,7 @@
                     "integer",
                     "null"
                   ],
-                  "description": "SphereMail delivery_days sent for next/2/3 day requests; omitted for standard."
+                  "description": "Delivery days (1, 2, or 3) requested for next/2/3 day forwards; omitted for standard."
                 },
                 "carrier": {
                   "type": [
@@ -3833,7 +3846,7 @@
                     "string",
                     "null"
                   ],
-                  "description": "Forwarding tracking when SphereMail has it."
+                  "description": "Forwarding tracking when available."
                 },
                 "created_at": {
                   "type": "string"
@@ -3939,17 +3952,17 @@
           "data"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "idempotentHint": true,
-        "openWorldHint": true
       }
     },
     {
       "name": "get_request",
       "title": "Get a mail action request",
-      "description": "Requires a valid API key from claim_signup. Return one shred, forward, envelope-photo, or trash request for this mailbox, including live SphereMail status and tracking when available.",
+      "description": "Requires a valid API key from claim_signup. Return one shred, forward, envelope-photo, trash, or check-deposit request for this mailbox, including live status and tracking when available.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4024,7 +4037,7 @@
               "integer",
               "null"
             ],
-            "description": "SphereMail delivery_days sent for next/2/3 day requests; omitted for standard."
+            "description": "Delivery days (1, 2, or 3) requested for next/2/3 day forwards; omitted for standard."
           },
           "carrier": {
             "type": [
@@ -4095,7 +4108,7 @@
               "string",
               "null"
             ],
-            "description": "Forwarding tracking when SphereMail has it."
+            "description": "Forwarding tracking when available."
           },
           "created_at": {
             "type": "string"
@@ -4193,17 +4206,17 @@
           "action"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "idempotentHint": true,
-        "openWorldHint": true
       }
     },
     {
       "name": "list_events",
       "title": "List request events",
-      "description": "Requires a valid API key from claim_signup. List events for this mailbox when shred, forward, envelope-photo, trash, or check-deposit requests complete, are declined, or are cancelled, and when an opted-in owner ticket-reply copy is sent or fails. Optional since is an ISO timestamp or event id (evt_...). For a completed envelope photo, picture.access_url is the AgentSnailMail URL to retrieve the image. For a completed forward, tracking is included when SphereMail has it.",
+      "description": "Requires a valid API key from claim_signup. List events for this mailbox when shred, forward, envelope-photo, trash, or check-deposit requests complete, are declined, or are cancelled, and when an opted-in owner ticket-reply copy is sent or fails. Optional since is an ISO timestamp or event id (evt_...). For a completed envelope photo, picture.access_url is the AgentSnailMail URL to retrieve the image. For a completed forward, tracking is included when available.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4319,11 +4332,6 @@
           "data"
         ],
         "additionalProperties": true
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "idempotentHint": true,
-        "openWorldHint": false
       }
     }
   ]
