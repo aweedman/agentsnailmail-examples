@@ -42,6 +42,12 @@ Save this as `.cursor/mcp.json` in a project, or `~/.cursor/mcp.json` for all pr
 
 See [`examples/mcp/mcp.cursor.json`](examples/mcp/mcp.cursor.json). To use only the public signup tools before you have a key, omit the `headers` object ([`examples/mcp/mcp.public.json`](examples/mcp/mcp.public.json)).
 
+#### Cursor plugin
+
+This repository is also a Cursor plugin: [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json) is the plugin manifest and the root [`mcp.json`](mcp.json) points at the same remote server. After installing the plugin, set your API key in the plugin's **Configure** settings as **AgentSnailMail API key** (`ASM_API_KEY`). It is sent as `Authorization: Bearer <your key>`. The plugin contains no keys; each user supplies their own.
+
+`ASM_API_KEY` is optional in the manifest because the signup tools (`start_signup`, `get_signup_status`, `claim_signup`) work without a key.
+
 ### Claude Code
 
 ```json

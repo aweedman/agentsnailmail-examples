@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="AgentSnailMail">
+  <rect width="32" height="32" rx="6" fill="#1F4E79"/>
+  <text x="16" y="22" text-anchor="middle" font-family="Georgia, 'Source Serif Pro', serif" font-size="16" font-weight="600" fill="#F4F0E6">A</text>
+  <rect x="9" y="25" width="14" height="2" rx="1" fill="#B4572A"/>
+</svg>

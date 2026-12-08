@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "agentsnailmail": {
+      "type": "http",
+      "url": "https://api.agentsnailmail.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ASM_API_KEY}"
+      }
+    }
+  }
+}

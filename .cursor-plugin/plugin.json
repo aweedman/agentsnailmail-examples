@@ -1,0 +1,43 @@
+{
+  "name": "agentsnailmail",
+  "displayName": "AgentSnailMail",
+  "version": "0.1.0",
+  "description": "Real US postal mailbox for AI agents: scans, forwarding, shredding, check deposits, webhooks.",
+  "author": {
+    "name": "AgentSnailMail",
+    "email": "support@agentsnailmail.com"
+  },
+  "homepage": "https://agentsnailmail.com",
+  "repository": "https://github.com/aweedman/agentsnailmail-examples",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "agentsnailmail",
+    "mailbox",
+    "mailing address",
+    "postal mail",
+    "mail",
+    "scans",
+    "forwarding",
+    "check deposit",
+    "webhooks",
+    "mcp"
+  ],
+  "category": "integrations",
+  "tags": [
+    "mailbox",
+    "postal mail",
+    "mcp"
+  ],
+  "variables": {
+    "type": "object",
+    "properties": {
+      "ASM_API_KEY": {
+        "type": "string",
+        "title": "AgentSnailMail API key",
+        "description": "API key (asm_live_...) returned once by claim_signup after your mailbox is activated. Sent as Authorization: Bearer. The signup tools (start_signup, get_signup_status, claim_signup) do not require a key."
+      }
+    }
+  },
+  "mcpServers": "./mcp.json"
+}
