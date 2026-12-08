@@ -1,7 +1,7 @@
 {
   "identifier": "aweedman-agentsnailmail",
   "name": "AgentSnailMail",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "A real San Francisco mailbox at 100 Pine St with API and MCP tools for AI agents.",
   "author": "Intelligent Office San Francisco",
   "authorUrl": "https://github.com/aweedman",
@@ -4312,6 +4312,53 @@
                     "string",
                     "null"
                   ]
+                },
+                "items": {
+                  "type": "array",
+                  "description": "For storage.notice, the mail items held in the mailbox more than 30 days.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "item_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "mail_number": {
+                        "type": [
+                          "string",
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "sender": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "received_on": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "Date received (YYYY-MM-DD)."
+                      },
+                      "days_held": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "description": "Days the item has been in the mailbox."
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "policy": {
+                  "type": "string",
+                  "description": "For storage.notice, the published storage policy."
                 },
                 "occurred_at": {
                   "type": "string"
