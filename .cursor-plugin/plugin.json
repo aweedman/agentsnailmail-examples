@@ -35,9 +35,12 @@
       "ASM_API_KEY": {
         "type": "string",
         "title": "AgentSnailMail API key",
-        "description": "API key (asm_live_...) returned once by claim_signup after your mailbox is activated. Sent as Authorization: Bearer. The signup tools (start_signup, get_signup_status, claim_signup) do not require a key."
+        "description": "API key (asm_live_...) for your AgentSnailMail mailbox. Sign up at https://agentsnailmail.com/signup first; claim_signup returns the key once after the mailbox is activated. Sent as Authorization: Bearer."
       }
-    }
+    },
+    "required": [
+      "ASM_API_KEY"
+    ]
   },
   "mcpServers": "./mcp.json"
 }

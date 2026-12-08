@@ -46,7 +46,7 @@ See [`examples/mcp/mcp.cursor.json`](examples/mcp/mcp.cursor.json). To use only 
 
 This repository is also a Cursor plugin: [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json) is the plugin manifest and the root [`mcp.json`](mcp.json) points at the same remote server. After installing the plugin, set your API key in the plugin's **Configure** settings as **AgentSnailMail API key** (`ASM_API_KEY`). It is sent as `Authorization: Bearer <your key>`. The plugin contains no keys; each user supplies their own.
 
-`ASM_API_KEY` is optional in the manifest because the signup tools (`start_signup`, `get_signup_status`, `claim_signup`) work without a key.
+`ASM_API_KEY` is required. Sign up for a mailbox at [agentsnailmail.com/signup](https://agentsnailmail.com/signup) first; once the mailbox is activated, `claim_signup` returns the API key once (see the [quickstart](https://agentsnailmail.com/docs)).
 
 ### Claude Code
 
