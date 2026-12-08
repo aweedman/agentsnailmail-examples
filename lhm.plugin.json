@@ -1,7 +1,7 @@
 {
   "identifier": "aweedman-agentsnailmail",
   "name": "AgentSnailMail",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A real San Francisco mailbox at 100 Pine St with API and MCP tools for AI agents.",
   "author": "Intelligent Office San Francisco",
   "authorUrl": "https://github.com/aweedman",
@@ -4211,7 +4211,7 @@
     {
       "name": "list_events",
       "title": "List request events",
-      "description": "Requires a valid API key from claim_signup. List events for this mailbox when shred, forward, envelope-photo, trash, or check-deposit requests complete, are declined, or are cancelled, and when an opted-in owner ticket-reply copy is sent or fails. Optional since is an ISO timestamp or event id (evt_...). For a completed envelope photo, picture.access_url is the AgentSnailMail URL to retrieve the image. For a completed forward, tracking is included when available.",
+      "description": "Requires a valid API key from claim_signup. List events for this mailbox when shred, forward, envelope-photo, trash, or check-deposit requests complete, are declined, or are cancelled, when an opted-in owner ticket-reply copy is sent or fails, and weekly (storage.notice) while mail items have been in the mailbox more than 30 days, with items, days_held, and the published storage policy. Optional since is an ISO timestamp or event id (evt_...). For a completed envelope photo, picture.access_url is the AgentSnailMail URL to retrieve the image. For a completed forward, tracking is included when available.",
       "annotations": {
         "readOnlyHint": true,
         "idempotentHint": true,
